@@ -23,6 +23,36 @@
       property="og:description"
       content="Платформа токенизации коммерческой недвижимости Кыргызстана. Доли в бизнес-центрах Бишкека в сомах, с KYC-проверкой."
     />
+    <!-- Реквизиты компании в разметке страницы, а не только в подвале, который рисует JavaScript:
+         роботы Meta и поисковиков читают исходный HTML, и без этого блока не видят на сайте ни
+         юридического названия, ни ИНН, ни адреса. Данные — из выписки Минюста КР. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "ATRIA",
+        "legalName": "Общество с ограниченной ответственностью «АТРИА»",
+        "alternateName": ["ОсОО «АТРИА»", "«АТРИА» жоопкерчилиги чектелген коому"],
+        "url": "https://atria.kg/",
+        "logo": "https://atria.kg/atria-logo.png",
+        "taxID": "01108202610074",
+        "identifier": [
+          { "@type": "PropertyValue", "propertyID": "Регистрационный номер (Минюст КР)", "value": "332603-3301-ООО" },
+          { "@type": "PropertyValue", "propertyID": "ОКПО", "value": "35166932" }
+        ],
+        "foundingDate": "2026-08-11",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "ул. Шевченко, 125",
+          "addressLocality": "Бишкек",
+          "addressRegion": "Ленинский район",
+          "postalCode": "720017",
+          "addressCountry": "KG"
+        },
+        "telephone": "+996508706333",
+        "email": "hello@atria.kg"
+      }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -32,6 +62,21 @@
   </head>
   <body>
     <div id="root"></div>
+    <!-- Видно тем, кто открывает сайт без JavaScript (в том числе проверяющим роботам). -->
+    <noscript>
+      <h1>ATRIA — токенизация коммерческой недвижимости Кыргызстана</h1>
+      <p>Сведения о юридическом лице:</p>
+      <ul>
+        <li>Полное наименование: Общество с ограниченной ответственностью «АТРИА»</li>
+        <li>На государственном языке: «АТРИА» жоопкерчилиги чектелген коому</li>
+        <li>Регистрационный номер: 332603-3301-ООО (Чуй-Бишкекское управление юстиции)</li>
+        <li>ИНН: 01108202610074</li>
+        <li>Код ОКПО: 35166932</li>
+        <li>Юридический адрес: 720017, Кыргызская Республика, г. Бишкек, Ленинский район, ул. Шевченко, 125</li>
+        <li>Телефон: +996 508 706 333</li>
+        <li>Эл. почта: hello@atria.kg</li>
+      </ul>
+    </noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
