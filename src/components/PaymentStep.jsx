@@ -4,7 +4,7 @@ import { createInvoice, getInvoice, getPaymentMethods, METHOD_LABELS } from '../
 import { ApiError } from '../lib/api.js'
 import { DASHBOARD_URL } from '../lib/dashboard.js'
 
-const POLL_MS = 15_000
+const POLL_MS = 5_000
 
 const fmtAmount = (n) =>
   new Intl.NumberFormat('ru-RU', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(Number(n) || 0)
