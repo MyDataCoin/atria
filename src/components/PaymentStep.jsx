@@ -153,8 +153,8 @@ export default function PaymentStep({ investmentId, amountKgs, currency, onClose
         <div className="pay-box pay-paid">
           <b>Оплата получена.</b>
           <p>
-            {fmtAmount(invoice.payAmount)} {invoice.token} пришли на кошелёк. Мы подтвердим заявку, и доли появятся
-            в личном кабинете.
+            {fmtAmount(invoice.receivedAmount ?? invoice.payAmount)} {invoice.token} поступили. Доли уже ваши —
+            они в личном кабинете.
           </p>
         </div>
       )}
