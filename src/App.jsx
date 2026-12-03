@@ -8,6 +8,7 @@ import Footer from './components/Footer.jsx'
 import DocPage from './components/DocPage.jsx'
 import { docPageFor } from './docs.js'
 import ObjectPage, { objectRouteFor } from './components/ObjectPage.jsx'
+import VerifyPage, { verifyCodeFor } from './components/VerifyPage.jsx'
 
 import Backing from './sections/Backing.jsx'
 import HowItWorks from './sections/HowItWorks.jsx'
@@ -80,9 +81,22 @@ function ObjectRoute({ route }) {
   )
 }
 
+// Проверка свидетельства о владении по QR-коду (/verify/<код>).
+function Verify({ code }) {
+  return (
+    <>
+      <Nav />
+      <VerifyPage code={code} />
+      <Footer />
+    </>
+  )
+}
+
 function Page() {
   const path = window.location.pathname.replace(/\/+$/, '').toLowerCase()
   if (path === '/contacts') return <Contacts />
+  const verifyCode = verifyCodeFor(window.location.pathname)
+  if (verifyCode) return <Verify code={verifyCode} />
   const objectRoute = objectRouteFor(window.location.pathname)
   if (objectRoute) return <ObjectRoute route={objectRoute} />
   const page = docPageFor(path)
